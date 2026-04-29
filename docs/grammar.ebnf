@@ -1,0 +1,50 @@
+program             = { function_definition | statement } , EOF ;
+
+function_definition = "fn" , identifier , "(" , [ parameter_list ] , ")" ,
+                      ":" , type_name , block ;
+parameter_list      = parameter , { "," , parameter } ;
+parameter           = identifier , ":" , type_name ;
+
+statement           = variable_declaration
+                    | assignment
+                    | print_statement
+                    | if_statement
+                    | while_statement
+                    | return_statement
+                    | break_statement
+                    | continue_statement
+                    | expression_statement
+                    | block ;
+
+variable_declaration = "let" , identifier , [ ":" , type_name ] ,
+                       "=" , expression , ";" ;
+assignment          = identifier , "=" , expression , ";" ;
+print_statement     = "print" , "(" , expression , ")" , ";" ;
+if_statement        = "if" , "(" , expression , ")" , block ,
+                      [ "else" , block ] ;
+while_statement     = "while" , "(" , expression , ")" , block ;
+return_statement    = "return" , expression , ";" ;
+break_statement     = "break" , ";" ;
+continue_statement  = "continue" , ";" ;
+expression_statement = expression , ";" ;
+block               = "{" , { statement } , "}" ;
+
+expression          = logical_or ;
+logical_or          = logical_and , { "||" , logical_and } ;
+logical_and         = equality , { "&&" , equality } ;
+equality            = comparison , { ( "==" | "!=" ) , comparison } ;
+comparison          = sum , { ( "<" | "<=" | ">" | ">=" ) , sum } ;
+sum                 = term , { ( "+" | "-" ) , term } ;
+term                = unary , { ( "*" | "/" ) , unary } ;
+unary               = [ "-" | "!" ] , postfix ;
+postfix             = primary , { "(" , [ argument_list ] , ")" } ;
+argument_list       = expression , { "," , expression } ;
+primary             = number
+                    | boolean
+                    | identifier
+                    | "(" , expression , ")" ;
+
+type_name           = "int" | "bool" | "void" ;
+boolean             = "true" | "false" ;
+identifier          = letter , { letter | digit | "_" } ;
+number              = digit , { digit } ;

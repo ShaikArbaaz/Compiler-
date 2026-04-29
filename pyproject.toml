@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dslc"
+version = "0.1.0"
+description = "A tiny hybrid DSL compiler with a Python frontend and a C/LLVM backend."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["llvmlite>=0.47.0"]
+
+[project.scripts]
+dslc = "dslc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dslc*"]
+
